@@ -1,6 +1,10 @@
 ---
 // src/pages/index.astro
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const projects = await getCollection("projects");
 ---
 
 <BaseLayout title="Home Page">
@@ -47,90 +51,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <!-- Featured Work Section -->
         <section id="work">
             <h2>Featured Work</h2>
-
-            <!-- Case Study 1 -->
-            <article>
-                <h3>[Project Title 1]</h3>
-                <p>
-                    <strong>Context &amp; Role:</strong> [What the project was,
-                    who it was for, and your exact responsibilities.]
-                </p>
-
-                <h4>Problem &amp; Process</h4>
-                <p>[The core challenge, key decisions made, and tools used.]</p>
-
-                <h4>Results &amp; Impact</h4>
-                <ul>
-                    <li>[Metric: e.g., Improved load times by 40%]</li>
-                    <li>[Outcome: e.g., Adopted by 50k active users]</li>
-                </ul>
-
-                <p>
-                    <a href="#" target="_blank">
-                        Live Demo
-                    </a>{" "}
-                    |
-                    <a href="#" target="_blank">
-                        Source Code / Case Study
-                    </a>
-                </p>
-            </article>
-
-            <!-- Case Study 2 -->
-            <article>
-                <h3>[Project Title 2]</h3>
-                <p>
-                    <strong>Context &amp; Role:</strong> [What the project was,
-                    who it was for, and your exact responsibilities.]
-                </p>
-
-                <h4>Problem &amp; Process</h4>
-                <p>[The core challenge, key decisions made, and tools used.]</p>
-
-                <h4>Results &amp; Impact</h4>
-                <ul>
-                    <li>[Metric 1]</li>
-                    <li>[Metric 2]</li>
-                </ul>
-
-                <p>
-                    <a href="#" target="_blank">
-                        Live Demo
-                    </a>{" "}
-                    |
-                    <a href="#" target="_blank">
-                        Source Code / Case Study
-                    </a>
-                </p>
-            </article>
-
-            <!-- Case Study 3 -->
-            <article>
-                <h3>[Project Title 3]</h3>
-                <p>
-                    <strong>Context &amp; Role:</strong> [What the project was,
-                    who it was for, and your exact responsibilities.]
-                </p>
-
-                <h4>Problem &amp; Process</h4>
-                <p>[The core challenge, key decisions made, and tools used.]</p>
-
-                <h4>Results &amp; Impact</h4>
-                <ul>
-                    <li>[Metric 1]</li>
-                    <li>[Metric 2]</li>
-                </ul>
-
-                <p>
-                    <a href="#" target="_blank">
-                        Live Demo
-                    </a>{" "}
-                    |
-                    <a href="#" target="_blank">
-                        Source Code / Case Study
-                    </a>
-                </p>
-            </article>
+            {projects.map(
+                (project: CollectionEntry<"projects">) =>
+                    project.data.featured && <ProjectCard project={project} />,
+            )}
         </section>
 
         <hr />
@@ -216,37 +140,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
             <p>
                 Email me directly at:{" "}
-                <a href="mailto:your.email@example.com">
-                    your.email@example.com
+                <a href="mailto:acaciusfaelan@gmail.com">
+                    acaciusfaelan@gmail.com
                 </a>
             </p>
-
-            <form action="#" method="post">
-                <div>
-                    <label for="name">Name:</label>
-                    <br />
-                    <input type="text" id="name" name="name" required />
-                </div>
-                <br />
-                <div>
-                    <label for="email">Email:</label>
-                    <br />
-                    <input type="email" id="email" name="email" required />
-                </div>
-                <br />
-                <div>
-                    <label for="message">Message:</label>
-                    <br />
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="5"
-                        required
-                    ></textarea>
-                </div>
-                <br />
-                <button type="submit">Send Message</button>
-            </form>
         </section>
     </main>
 
