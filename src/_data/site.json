@@ -1,0 +1,15 @@
+{
+  "name": "Acacius' Portfolio",
+  "url": "https://modprobe.uk",
+  "lang": "en",
+  "locale": "en_US",
+  "description": "Acacius' Portfolio",
+  "image": "/images/og-default.jpg",
+  "imageAlt": "Description of the default image",
+  "logo": "/logo.png",
+  "themeColor": "#AD1D1D",
+  "twitter": "@yoursite",
+  "feed": "",
+  "fbAppId": "",
+  "sameAs": ["https://www.linkedin.com/company/yourcompany"]
+}
