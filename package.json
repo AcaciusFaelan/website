@@ -18,6 +18,8 @@
   },
   "homepage": "https://github.com/AcaciusFaelan/website#readme",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

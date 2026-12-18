@@ -1,91 +1,96 @@
-{%- comment -%} Reusable <head>. Site values: _data/site.json. Page values: front matter. {%- endcomment -%}
-{%- assign metaTitle = title | escape -%}
-{%- assign metaDescription = description | default: site.description | escape -%}
-{%- assign canonicalUrl = canonical | default: page.url -%}
-{%- unless canonicalUrl contains "://" -%}{%- assign canonicalUrl = site.url | append: canonicalUrl -%}{%- endunless -%}
-{%- assign imagePath = image | default: site.image -%}
-{%- assign imageUrl = imagePath -%}
-{%- unless imagePath contains "://" -%}{%- assign imageUrl = site.url | append: imagePath -%}{%- endunless -%}
-{%- if image -%}
-  {%- assign imgAlt = imageAlt | default: title | escape -%}
-  {%- assign imgWidth = imageWidth | default: 1200 -%}
-  {%- assign imgHeight = imageHeight | default: 630 -%}
-{%- else -%}
-  {%- assign imgAlt = site.imageAlt | escape -%}
-  {%- assign imgWidth = 1200 -%}
-  {%- assign imgHeight = 630 -%}
-{%- endif -%}
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ metaTitle }} | {{ site.name | escape }}</title>
-  <meta name="description" content="{{ metaDescription }}">
-  <link rel="canonical" href="{{ canonicalUrl }}">
-  {%- if noindex %}
-  <meta name="robots" content="noindex, follow">
-  {%- else %}
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  {%- endif %}
+{%- comment -%} Reusable head. Site values: _data/site.json. Page values: front
+matter. {%- endcomment -%} {%- assign metaTitle = title | escape -%} {%- assign
+metaDescription = description | default: site.description | escape -%} {%-
+assign canonicalUrl = canonical | default: page.url -%} {%- unless canonicalUrl
+contains "://" -%}{%- assign canonicalUrl = site.url | append: canonicalUrl
+-%}{%- endunless -%} {%- assign imagePath = image | default: site.image -%} {%-
+assign imageUrl = imagePath -%} {%- unless imagePath contains "://" -%}{%-
+assign imageUrl = site.url | append: imagePath -%}{%- endunless -%} {%- if image
+-%} {%- assign imgAlt = imageAlt | default: title | escape -%} {%- assign
+imgWidth = imageWidth | default: 1200 -%} {%- assign imgHeight = imageHeight |
+default: 630 -%} {%- else -%} {%- assign imgAlt = site.imageAlt | escape -%} {%-
+assign imgWidth = 1200 -%} {%- assign imgHeight = 630 -%} {%- endif -%}
 
-  <meta property="og:type" content="{{ ogType | default: 'website' }}">
-  <meta property="og:site_name" content="{{ site.name | escape }}">
-  <meta property="og:title" content="{{ metaTitle }}">
-  <meta property="og:description" content="{{ metaDescription }}">
-  <meta property="og:url" content="{{ canonicalUrl }}">
-  <meta property="og:locale" content="{{ locale | default: site.locale }}">
-  <meta property="og:image" content="{{ imageUrl }}">
-  <meta property="og:image:width" content="{{ imgWidth }}">
-  <meta property="og:image:height" content="{{ imgHeight }}">
-  <meta property="og:image:alt" content="{{ imgAlt }}">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ metaTitle }} | {{ site.name | escape }}</title>
+<meta name="description" content="{{ metaDescription }}" />
+<link rel="canonical" href="{{ canonicalUrl }}" />
+{%- if noindex %}
+<meta name="robots" content="noindex, follow" />
+{%- else %}
+<meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+/>
+{%- endif %}
 
-  <meta name="twitter:card" content="summary_large_image">
-  {%- if site.twitter and site.twitter != "" %}
-  <meta name="twitter:site" content="{{ site.twitter }}">
-  {%- endif %}
-  {%- if twitterCreator %}
-  <meta name="twitter:creator" content="{{ twitterCreator }}">
-  {%- endif %}
-  <meta name="twitter:title" content="{{ metaTitle }}">
-  <meta name="twitter:description" content="{{ metaDescription }}">
-  <meta name="twitter:image" content="{{ imageUrl }}">
-  <meta name="twitter:image:alt" content="{{ imgAlt }}">
-  {%- if ogType == "article" %}
+<meta property="og:type" content="{{ ogType | default: 'website' }}" />
+<meta property="og:site_name" content="{{ site.name | escape }}" />
+<meta property="og:title" content="{{ metaTitle }}" />
+<meta property="og:description" content="{{ metaDescription }}" />
+<meta property="og:url" content="{{ canonicalUrl }}" />
+<meta property="og:locale" content="{{ locale | default: site.locale }}" />
+<meta property="og:image" content="{{ imageUrl }}" />
+<meta property="og:image:width" content="{{ imgWidth }}" />
+<meta property="og:image:height" content="{{ imgHeight }}" />
+<meta property="og:image:alt" content="{{ imgAlt }}" />
 
-  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
-  {%- if modified %}
-  <meta property="article:modified_time" content="{{ modified | date_to_xmlschema }}">
-  {%- endif %}
-  {%- endif %}
-  {%- if author %}
-  <meta name="author" content="{{ author | escape }}">
-  {%- endif %}
-  {%- if fediverseCreator %}
-  <meta name="fediverse:creator" content="{{ fediverseCreator }}">
-  {%- endif %}
-  {%- for alt in alternates %}
-  <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ site.url }}{{ alt.url }}">
-  {%- endfor %}
-  {%- if site.feed and site.feed != "" %}
-  <link rel="alternate" type="application/rss+xml" title="{{ site.name | escape }}" href="{{ site.feed }}">
-  {%- endif %}
-  {%- if site.fbAppId and site.fbAppId != "" %}
-  <meta property="fb:app_id" content="{{ site.fbAppId }}">
-  {%- endif %}
+<meta name="twitter:card" content="summary_large_image" />
+{%- if site.twitter and site.twitter != "" %}
+<meta name="twitter:site" content="{{ site.twitter }}" />
+{%- endif %} {%- if twitterCreator %}
+<meta name="twitter:creator" content="{{ twitterCreator }}" />
+{%- endif %}
+<meta name="twitter:title" content="{{ metaTitle }}" />
+<meta name="twitter:description" content="{{ metaDescription }}" />
+<meta name="twitter:image" content="{{ imageUrl }}" />
+<meta name="twitter:image:alt" content="{{ imgAlt }}" />
+{%- if ogType == "article" %}
 
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="{{ site.themeColor }}">
+<meta
+    property="article:published_time"
+    content="{{ page.date | date_to_xmlschema }}"
+/>
+{%- if modified %}
+<meta
+    property="article:modified_time"
+    content="{{ modified | date_to_xmlschema }}"
+/>
+{%- endif %} {%- endif %} {%- if author %}
+<meta name="author" content="{{ author | escape }}" />
+{%- endif %} {%- if fediverseCreator %}
+<meta name="fediverse:creator" content="{{ fediverseCreator }}" />
+{%- endif %} {%- for alt in alternates %}
+<link
+    rel="alternate"
+    hreflang="{{ alt.lang }}"
+    href="{{ site.url }}{{ alt.url }}"
+/>
+{%- endfor %} {%- if site.feed and site.feed != "" %}
+<link
+    rel="alternate"
+    type="application/rss+xml"
+    title="{{ site.name | escape }}"
+    href="{{ site.feed }}"
+/>
+{%- endif %} {%- if site.fbAppId and site.fbAppId != "" %}
+<meta property="fb:app_id" content="{{ site.fbAppId }}" />
+{%- endif %}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": {{ site.name | json | replace: "<", "\u003c" }},
-    "url": {{ site.url | json }},
-    "logo": {{ site.url | append: site.logo | json }},
-    "sameAs": {{ site.sameAs | json }}
-  }
-  </script>
-</head>
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="{{ site.themeColor }}" />
+
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ site.name | json | replace: "<", "\u003c" }},
+      "url": {{ site.url | json }},
+      "logo": {{ site.url | append: site.logo | json }},
+      "sameAs": {{ site.sameAs | json }}
+    }
+</script>

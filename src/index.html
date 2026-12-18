@@ -1,13 +1,25 @@
 ---
 title: Home
+icon_url: /assets/images/htb_icon.png
 ---
+
 <!doctype html>
 <html lang="{{ lang | default: site.lang }}">
-{% include "head.html" %}
-<body>
-  {% include "header.html" %}
-  <main>
-    <p>Welcome to the home page.</p>
-  </main>
-</body>
+    <head>
+        {% include "head.html" %}
+        <link rel="stylesheet" href="./styles/output.css" />
+    </head>
+    <body>
+        {% include "header.html" %}
+        <main>
+            <p>Welcome to the home page.</p>
+            <div
+                class="grid gap-1.5 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]"
+            >
+                {% for card in cards %} {% include "card.html", title:
+                card.title, text: card.text, image: card.image, link: card.link
+                %} {% endfor %}
+            </div>
+        </main>
+    </body>
 </html>

@@ -1,0 +1,18 @@
+<div
+    class="overflow-hidden border border-gray-200 bg-gray-200 rounded-lg flex flex-row p-2"
+>
+    <div class="flex size-max flex-col">
+        <h3 class="text-2xl">{{ title }}</h3>
+        <p>{{ text }}</p>
+        {% if link %}
+        <a
+            href="{{ link }}"
+            class="mt-auto pt-4 font-medium text-blue-600 hover:underline"
+            >Read more</a
+        >
+        {% endif %}
+    </div>
+    {% if image %}
+    <img src="{{ image }}" alt="{{ title }}" class="size-30" />
+    {% endif %}
+</div>
