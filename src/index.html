@@ -11,14 +11,14 @@ icon_url: /assets/images/htb_icon.png
     </head>
     <body>
         {% include "header.html" %}
-        <main>
+        <main class="size-full">
             <p>Welcome to the home page.</p>
             <div
-                class="grid gap-1.5 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]"
+                class="grid gap-1.5 grid-cols-[repeat(auto-fill,minmax(300px,1fr))]"
             >
                 {% for card in cards %} {% include "card.html", title:
-                card.title, text: card.text, image: card.image, link: card.link
-                %} {% endfor %}
+                card.title, description: card.description, roles: card.roles,
+                image: card.image, link: card.link %} {% endfor %}
             </div>
         </main>
     </body>
