@@ -94,3 +94,22 @@ assign imgWidth = 1200 -%} {%- assign imgHeight = 630 -%} {%- endif -%}
       "sameAs": {{ site.sameAs | json }}
     }
 </script>
+
+<script>
+    (() => {
+        const KEY = "theme";
+        const mq = matchMedia("(prefers-color-scheme: dark)");
+        let saved = null;
+        try {
+            saved = localStorage.getItem(KEY);
+        } catch {}
+        const theme =
+            saved === "light" || saved === "dark"
+                ? saved
+                : mq.matches
+                  ? "dark"
+                  : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+    })();
+</script>
